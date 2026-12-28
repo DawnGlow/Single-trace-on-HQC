@@ -130,7 +130,7 @@ void gf_carryless_mul(uint8_t *c, uint8_t a, uint8_t b) {
         uint16_t tmp3 = (a >> i) & 3;
         for (int j = 0; j < 4; ++j) {
             uint32_t tmp2 = tmp3 - j;
-            g ^= (u[i] & (0 - (1 - ((tmp2 | (0 - tmp2)) >> 31))));
+            g ^= (u[j] & (0 - (1 - ((tmp2 | (0 - tmp2)) >> 31))));
         }
 
         l ^= g << i;
