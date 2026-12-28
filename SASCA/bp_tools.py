@@ -424,7 +424,7 @@ class llr_belief_propagation:
         if self.__t < num_iter:
             self.__loop(num_iter)
 
-        posterior_llr = self.__initial_llrs.get(v_name, 0.0)
+        posterior_llr = 0.0
         for neighbor in self.__var_neighbors[v_name]:
             posterior_llr += self.__msg.get((neighbor, v_name), 0.0)
 
